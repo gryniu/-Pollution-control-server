@@ -111,8 +111,8 @@ get_mean(State, Type) ->
 
 remove_value(State, Station, DateTime, Type) ->
   case resolve_coords(State, Station) of
-    {error, _} = Err ->
-      Err;
+    {error, Reason} ->
+      {error, Reason};
 
     {ok, Coords} ->
       Measurements = get_measurements(State),
